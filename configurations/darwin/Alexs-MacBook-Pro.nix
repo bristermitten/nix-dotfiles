@@ -20,6 +20,16 @@ in
   services.awTunnel = { enable = true; address = "10.0.1.3"; };
   networking.hostName = "Alexs-MacBook-Pro";
 
+  # The Vodafone hub's resolver drops public DNS answers that point at private
+  # IPs ("rebind protection"), which hides nextcloud-lan.bristermitten.me (a
+  # public record -> 192.168.1.100, the homelab's LAN-direct Nextcloud). Resolve
+  # just this zone via public resolvers instead: a scoped macOS resolver, so it
+  # follows the laptop onto any network and no /etc/hosts edit is needed.
+  environment.etc."resolver/bristermitten.me".text = ''
+    nameserver 1.1.1.1
+    nameserver 8.8.8.8
+  '';
+
   # For home-manager to work.
   # https://github.com/nix-community/home-manager/issues/4026#issuecomment-1565487545
   users.users."alex".home = "/Users/alex";
