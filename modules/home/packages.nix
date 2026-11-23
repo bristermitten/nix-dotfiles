@@ -40,17 +40,27 @@
     nix-output-monitor
     nix-tree
 
-    # logseq we are using the beta
     vscode
     zed-editor
 
     # macOS-specific
     alt-tab-macos
-
-
-    # random
-    prismlauncher
   ];
+
+  # AltTab's own "start at login" writes a LaunchAgent pinned to its current
+  # /nix/store path, which breaks once that path is garbage-collected. Start it
+  # from a home-manager agent instead, which follows the store path on rebuild.
+  # (AltTab stores its preferences as strings, so this must be "false", not false.)
+  targets.darwin.defaults."com.lwouis.alt-tab-macos".startAtLogin = "false";
+  launchd.agents.alt-tab = {
+    enable = true;
+    config = {
+      ProgramArguments = [ "${pkgs.alt-tab-macos}/Applications/AltTab.app/Contents/MacOS/AltTab" ];
+      RunAtLoad = true;
+      LimitLoadToSessionType = "Aqua";
+      ProcessType = "Interactive";
+    };
+  };
 
   programs = {
     bat.enable = true;

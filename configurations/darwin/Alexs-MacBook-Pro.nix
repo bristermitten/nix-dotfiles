@@ -46,10 +46,6 @@ in
   system.primaryUser = "alex";
   nixpkgs.config.allowUnfree = true;
 
-  nixpkgs.config.permittedInsecurePackages = [
-    # hopefully logseq will update soon
-    "electron-39.8.10"
-  ];
 
   # Personal-only casks (gaming/media/cosmetic), on top of the shared
   # list in modules/darwin/brew.nix.
@@ -57,7 +53,6 @@ in
     "brightintosh"
     "music-presence"
     "plex"
-    "prismlauncher"
     "shadow"
     "steam"
     "whatsapp"

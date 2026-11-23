@@ -15,7 +15,6 @@
 
     casks = [
       "activitywatch"
-      "alt-tab"
       "arc"
       "audacity"
       "bitwarden"
