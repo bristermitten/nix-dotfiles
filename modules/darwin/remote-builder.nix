@@ -17,6 +17,11 @@
     # this, a large closure means shipping every dependency over the wire
     # twice.
     builders-use-substitutes = true;
+
+    # Run as many derivations in parallel as there are CPUs, and let each
+    # one use every core (cores = 0 means "all").
+    max-jobs = "auto";
+    cores = 0;
   };
 
   # The Nix daemon runs as root, so it never reads alex's home-manager SSH
